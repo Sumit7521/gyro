@@ -387,4 +387,5 @@
     #bottom-bar { padding: 0 24px 24px; }
     #side-panel { width: 100%; }
     #zoom-controls { right: 20px; }
+    #custom-cursor { display: none !important; }
   }
