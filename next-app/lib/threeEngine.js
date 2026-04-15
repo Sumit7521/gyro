@@ -52,14 +52,36 @@ export function initEngine(ROOMS) {
   let gyroControls = null;
   let isGyroActive = false;
 
-  window.enableGyroscope = function() {
+  window.toggleGyroscope = function() {
+    if (isGyroActive) {
+      isGyroActive = false;
+      const btn = document.getElementById('gyro-btn');
+      if (btn) btn.classList.remove('gyro-active');
+      
+      if (gyroControls) { 
+        gyroControls.disconnect(); 
+        gyroControls = null; 
+      }
+      
+      const vector = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+      const targetPhi = Math.acos(vector.y);
+      const targetTheta = Math.atan2(vector.z, vector.x);
+      
+      // We must sync the rotLon/rotLat engine variables back with the actual physical camera rotation
+      targetLat = 90 - THREE.MathUtils.radToDeg(targetPhi);
+      targetLon = THREE.MathUtils.radToDeg(targetTheta);
+      rotLat = targetLat;
+      rotLon = targetLon;
+      return;
+    }
+
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       DeviceOrientationEvent.requestPermission().then(permissionState => {
         if (permissionState === 'granted') {
           gyroControls = new DeviceOrientationControls(camera);
           isGyroActive = true;
           const btn = document.getElementById('gyro-btn');
-          if (btn) btn.style.display = 'none';
+          if (btn) btn.classList.add('gyro-active');
         } else {
           alert("Gyroscope permission denied.");
         }
@@ -68,7 +90,7 @@ export function initEngine(ROOMS) {
       gyroControls = new DeviceOrientationControls(camera);
       isGyroActive = true;
       const btn = document.getElementById('gyro-btn');
-      if (btn) btn.style.display = 'none';
+      if (btn) btn.classList.add('gyro-active');
     }
   };
 

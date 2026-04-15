@@ -64,7 +64,7 @@ export default function Home() {
         <SidePanel />
 
         <div id="zoom-controls">
-          <div className="zoom-btn" id="gyro-btn" onClick={() => window.enableGyroscope && window.enableGyroscope()} title="Enable Gyroscope">⏣</div>
+          <div className="zoom-btn" id="gyro-btn" onClick={() => window.toggleGyroscope && window.toggleGyroscope()} title="Toggle Gyroscope">⏣</div>
           <div className="zoom-btn" id="zoom-in">+</div>
           <div className="zoom-btn" id="zoom-out">−</div>
         </div>
